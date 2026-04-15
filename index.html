@@ -7,14 +7,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { 
-      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
-      background: #f8fafc; 
-      padding: 16px; 
-      color: #0f172a; 
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
+    body { font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; padding: 16px; color: #0f172a; min-height: 100vh; overflow-x: hidden; }
     .container { max-width: 1440px; margin: 0 auto; width: 100%; overflow-x: hidden; }
     .login-panel { background: white; padding: clamp(24px, 5vw, 40px); border-radius: 28px; max-width: 420px; width: 100%; margin: clamp(60px, 15vh, 120px) auto; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
     .login-panel h2 { margin-bottom: 24px; font-weight: 600; font-size: 1.8rem; }
@@ -73,11 +66,7 @@
     progress::-webkit-progress-bar { background: #e2e8f0; border-radius: 10px; }
     progress::-webkit-progress-value { background: #059669; border-radius: 10px; }
     .progress-percent { min-width: 45px; font-weight: 600; color: #059669; }
-    @media (max-width: 640px) {
-      .card-grid { grid-template-columns: 1fr; }
-      button { width: 100%; }
-      .header-actions button { width: auto; }
-    }
+    @media (max-width: 640px) { .card-grid { grid-template-columns: 1fr; } button { width: 100%; } .header-actions button { width: auto; } }
   </style>
 </head>
 <body>
@@ -144,7 +133,7 @@
       <div id="tab-upload" class="tab-content active">
         <div style="display:flex; gap:12px; margin-bottom:24px; flex-wrap:wrap;">
           <button id="showSingleUploadBtn" style="background:#059669; color:white;"><i class="fas fa-file"></i> Single Upload</button>
-          <button id="showBulkUploadBtn" class="secondary"><i class="fas fa-files"></i> Bulk Upload</button>
+          <button id="showBulkUploadBtn" class="secondary"><i class="fas fa-files"></i> Smart Bulk Upload</button>
         </div>
         
         <!-- Single Upload Form -->
@@ -172,48 +161,42 @@
           </div>
           <div class="form-group"><label><input type="checkbox" name="visible" id="schemeVisibility" checked> Visible on site</label></div>
           <div class="progress-container" id="singleProgressContainer" style="display:none;">
-            <div class="progress-bar-wrapper">
-              <progress id="uploadProgress" value="0" max="100"></progress>
-              <span class="progress-percent" id="uploadPercent">0%</span>
-            </div>
+            <div class="progress-bar-wrapper"><progress id="uploadProgress" value="0" max="100"></progress><span class="progress-percent" id="uploadPercent">0%</span></div>
           </div>
           <button type="submit" id="uploadSubmitBtn"><i class="fas fa-check"></i> Upload Scheme</button>
           <p id="uploadStatus" style="margin-top:12px;"></p>
         </form>
 
-        <!-- Bulk Upload Form -->
+        <!-- Smart Bulk Upload Form -->
         <form id="bulkUploadForm" enctype="multipart/form-data" class="card" style="display:none;">
+          <h3 style="margin-top:0; padding-top:0;">Smart Bulk Upload</h3>
+          <p style="margin-bottom:16px; color:#64748b;"><i class="fas fa-lightbulb"></i> Select multiple documents. Grade, subject, and term will be auto‑detected from filenames. You can edit them below.</p>
           <div class="form-row">
-            <div class="form-group"><label>Base Title *</label><input name="title" id="bulkTitle" required></div>
-            <div class="form-group"><label>Grade *</label><input name="grade" id="bulkGrade" required></div>
+            <div class="form-group"><label>Default Price (KES) *</label><input type="number" id="bulkPrice" value="100" required></div>
+            <div class="form-group"><label>Default Weeks</label><input type="number" id="bulkWeeks" placeholder="Optional"></div>
           </div>
-          <div class="form-row">
-            <div class="form-group"><label>Subject *</label><select name="subject" id="bulkSubject" required></select></div>
-            <div class="form-group"><label>Term *</label><select name="term" id="bulkTerm"><option value="1">Term 1</option><option value="2">Term 2</option><option value="3">Term 3</option></select></div>
-          </div>
-          <div class="form-row">
-            <div class="form-group"><label>Weeks</label><input type="number" name="weeks" id="bulkWeeks"></div>
-            <div class="form-group"><label>Price *</label><input type="number" name="price" id="bulkPrice" required></div>
-          </div>
-          <div class="form-group"><label>Pages</label><input type="number" name="pages" id="bulkPages"></div>
+          <div class="form-group"><label>Default Pages</label><input type="number" id="bulkPages" placeholder="Optional"></div>
           <div class="bulk-upload-area" id="dropZone">
             <i class="fas fa-cloud-upload-alt" style="font-size:2.5rem; color:#64748b; margin-bottom:8px;"></i>
             <p style="font-weight:500;">Drag & drop or click to select documents</p>
-            <p style="font-size:0.85rem; color:#64748b;">Multiple PDF/DOC files</p>
+            <p style="font-size:0.85rem; color:#64748b;">Multiple PDF/DOC files – we'll detect grade, subject & term</p>
             <input type="file" id="bulkDocuments" name="documents" multiple accept=".pdf,.doc,.docx" style="display:none;">
             <input type="file" id="bulkCovers" name="covers" multiple accept="image/*" style="display:none;">
           </div>
           <div style="display:flex; gap:12px; margin:20px 0; flex-wrap:wrap;">
             <button type="button" id="selectDocsBtn" class="secondary"><i class="fas fa-file-pdf"></i> Select Documents</button>
-            <button type="button" id="selectCoversBtn" class="secondary"><i class="fas fa-image"></i> Select Covers</button>
+            <button type="button" id="selectCoversBtn" class="secondary"><i class="fas fa-image"></i> Select Covers (Optional)</button>
           </div>
-          <div id="selectedFilesList" style="margin-bottom:16px;"></div>
-          <div class="form-group"><label><input type="checkbox" name="visible" id="bulkVisible" checked> Visible</label></div>
+          <div id="smartFileList" style="margin:20px 0; max-height:400px; overflow-y:auto; border:1px solid #e2e8f0; border-radius:12px;">
+            <table style="width:100%; border-collapse:collapse; font-size:0.85rem;">
+              <thead style="background:#f8fafc; position:sticky; top:0;"><tr><th style="padding:10px; text-align:left;">Filename</th><th style="padding:10px;">Grade</th><th style="padding:10px;">Subject</th><th style="padding:10px;">Term</th><th style="padding:10px;">Title</th><th style="padding:10px;">Cover</th></tr></thead>
+              <tbody id="fileRows"></tbody>
+            </table>
+            <div id="noFilesMessage" style="padding:30px; text-align:center; color:#64748b;">No files selected</div>
+          </div>
+          <div class="form-group"><label><input type="checkbox" name="visible" id="bulkVisible" checked> Visible on site</label></div>
           <div class="progress-container" id="bulkProgressContainer" style="display:none;">
-            <div class="progress-bar-wrapper">
-              <progress id="bulkUploadProgress" value="0" max="100"></progress>
-              <span class="progress-percent" id="bulkUploadPercent">0%</span>
-            </div>
+            <div class="progress-bar-wrapper"><progress id="bulkUploadProgress" value="0" max="100"></progress><span class="progress-percent" id="bulkUploadPercent">0%</span></div>
           </div>
           <button type="submit" id="bulkUploadSubmitBtn"><i class="fas fa-upload"></i> Upload All Schemes</button>
           <p id="bulkUploadStatus" style="margin-top:12px;"></p>
@@ -222,34 +205,29 @@
 
       <!-- Schemes Tab -->
       <div id="tab-schemes" class="tab-content">
-        <div class="card">
-          <h3><i class="fas fa-list-ul"></i> All Schemes</h3>
-          <div id="allSchemesList" class="schemes-list"></div>
-        </div>
+        <div class="card"><h3><i class="fas fa-list-ul"></i> All Schemes</h3><div id="allSchemesList" class="schemes-list"></div></div>
       </div>
 
       <!-- Bulk Operations Tab -->
       <div id="tab-bulk" class="tab-content">
         <div class="card-grid">
+          <div class="card"><h3><i class="fas fa-tags"></i> Bulk Price Update</h3><div class="form-group"><label>Select Schemes</label><select id="bulkSchemeSelect" multiple style="height:150px;"></select></div><div class="form-row"><div class="form-group"><label>Operation</label><select id="bulkPriceOp"><option value="set">Set to</option><option value="increase">Increase by</option><option value="decrease">Decrease by</option></select></div><div class="form-group"><label>Amount (KES)</label><input type="number" id="bulkPriceAmount" min="0"></div></div><button id="applyBulkPriceBtn"><i class="fas fa-check"></i> Apply</button></div>
+          <div class="card"><h3><i class="fas fa-eye-slash"></i> Bulk Visibility</h3><div class="form-group"><label>Select Schemes</label><select id="bulkVisibilitySelect" multiple style="height:150px;"></select></div><div class="form-group"><label>Set Visibility</label><select id="bulkVisibilityValue"><option value="true">Visible</option><option value="false">Hidden</option></select></div><button id="applyBulkVisibilityBtn"><i class="fas fa-check"></i> Apply</button></div>
+          <div class="card"><h3><i class="fas fa-star"></i> Featured Schemes</h3><div class="form-group"><label>Select Featured</label><select id="featuredSchemeSelect" multiple style="height:150px;"></select></div><button id="saveFeaturedBtn"><i class="fas fa-save"></i> Save Featured</button></div>
+          <!-- Bulk Cover Assignment Card -->
           <div class="card">
-            <h3><i class="fas fa-tags"></i> Bulk Price Update</h3>
-            <div class="form-group"><label>Select Schemes</label><select id="bulkSchemeSelect" multiple style="height:150px;"></select></div>
+            <h3><i class="fas fa-images"></i> Bulk Cover Upload</h3>
+            <p style="margin-bottom:16px; color:#64748b; font-size:0.9rem;">Upload multiple cover images and assign them to schemes matching the filters below.</p>
             <div class="form-row">
-              <div class="form-group"><label>Operation</label><select id="bulkPriceOp"><option value="set">Set to</option><option value="increase">Increase by</option><option value="decrease">Decrease by</option></select></div>
-              <div class="form-group"><label>Amount (KES)</label><input type="number" id="bulkPriceAmount" min="0"></div>
+              <div class="form-group"><label>Grade *</label><select id="coverGradeSelect" required><option value="">Select Grade</option></select></div>
+              <div class="form-group"><label>Term *</label><select id="coverTermSelect" required><option value="">Select Term</option><option value="1">Term 1</option><option value="2">Term 2</option><option value="3">Term 3</option></select></div>
             </div>
-            <button id="applyBulkPriceBtn"><i class="fas fa-check"></i> Apply</button>
-          </div>
-          <div class="card">
-            <h3><i class="fas fa-eye-slash"></i> Bulk Visibility</h3>
-            <div class="form-group"><label>Select Schemes</label><select id="bulkVisibilitySelect" multiple style="height:150px;"></select></div>
-            <div class="form-group"><label>Set Visibility</label><select id="bulkVisibilityValue"><option value="true">Visible</option><option value="false">Hidden</option></select></div>
-            <button id="applyBulkVisibilityBtn"><i class="fas fa-check"></i> Apply</button>
-          </div>
-          <div class="card">
-            <h3><i class="fas fa-star"></i> Featured Schemes</h3>
-            <div class="form-group"><label>Select Featured</label><select id="featuredSchemeSelect" multiple style="height:150px;"></select></div>
-            <button id="saveFeaturedBtn"><i class="fas fa-save"></i> Save Featured</button>
+            <div class="form-group"><label>Learning Area *</label><select id="coverSubjectSelect" required><option value="">Select Subject</option></select></div>
+            <div class="form-group"><label>Select Cover Images</label><input type="file" id="bulkCoverFiles" multiple accept="image/*" style="padding:8px;"><small style="color:#64748b;">Images will be assigned alphabetically by scheme title.</small></div>
+            <div id="coverPreviewInfo" style="margin:12px 0; font-size:0.9rem;"></div>
+            <button id="previewCoverAssignBtn" class="secondary" style="margin-right:8px;"><i class="fas fa-eye"></i> Preview</button>
+            <button id="applyBulkCoverBtn"><i class="fas fa-upload"></i> Upload & Assign</button>
+            <p id="bulkCoverStatus" style="margin-top:12px;"></p>
           </div>
         </div>
       </div>
@@ -257,104 +235,29 @@
       <!-- Analytics Tab -->
       <div id="tab-analytics" class="tab-content">
         <div class="card-grid">
-          <div class="card">
-            <h3><i class="fas fa-chart-line"></i> Top Selling Schemes</h3>
-            <div id="analyticsList" style="max-height:400px; overflow-y:auto;"></div>
-          </div>
-          <div class="card">
-            <h3><i class="fas fa-download"></i> Export Data</h3>
-            <button id="exportSalesBtn"><i class="fas fa-file-csv"></i> Download Sales CSV</button>
-            <button id="exportBackupBtn" class="secondary" style="margin-top:14px;"><i class="fas fa-archive"></i> Download Full Backup</button>
-          </div>
+          <div class="card"><h3><i class="fas fa-chart-line"></i> Top Selling Schemes</h3><div id="analyticsList" style="max-height:400px; overflow-y:auto;"></div></div>
+          <div class="card"><h3><i class="fas fa-download"></i> Export Data</h3><button id="exportSalesBtn"><i class="fas fa-file-csv"></i> Download Sales CSV</button><button id="exportBackupBtn" class="secondary" style="margin-top:14px;"><i class="fas fa-archive"></i> Download Full Backup</button></div>
         </div>
       </div>
 
       <!-- Settings Tab -->
       <div id="tab-settings" class="tab-content">
         <div class="card-grid">
-          <div class="card">
-            <h3><i class="fas fa-filter"></i> Grade Display</h3>
-            <div class="form-group"><label><input type="radio" name="gradeDisplay" value="all" id="showAllGrades" checked> Show all grades</label></div>
-            <div class="form-group"><label><input type="radio" name="gradeDisplay" value="content" id="showGradesWithContent"> Only grades with content</label></div>
-            <button id="saveGradeDisplayBtn">Save Setting</button>
-          </div>
-          <div class="card">
-            <h3><i class="fas fa-envelope"></i> Email Notifications</h3>
-            <div class="form-group"><label><input type="checkbox" id="emailNotificationsEnabled"> Send email on new sale</label></div>
-            <button id="saveEmailNotificationsBtn">Save</button>
-          </div>
-          <div class="card">
-            <h3><i class="fas fa-bullhorn"></i> Scrolling Banner</h3>
-            <div class="form-group"><label>Banner Text</label><input id="bannerText" placeholder="Promotional message"></div>
-            <div class="form-group"><label><input type="checkbox" id="bannerEnabled"> Enable</label></div>
-            <button id="saveBannerBtn">Save</button>
-          </div>
-          <div class="card">
-            <h3><i class="fab fa-whatsapp"></i> WhatsApp Button</h3>
-            <div class="form-group"><label>Number (254...)</label><input id="waNumber" placeholder="254712345678"></div>
-            <div class="form-group"><label>Message</label><input id="waMessage" value="Hello"></div>
-            <div class="form-group"><label><input type="checkbox" id="waEnabled"> Enable</label></div>
-            <button id="saveWhatsAppBtn">Save</button>
-          </div>
-          <div class="card">
-            <h3><i class="fas fa-calendar-alt"></i> Term Visibility</h3>
-            <div><label><input type="checkbox" id="term1Enabled" checked> Term 1</label></div>
-            <div><label><input type="checkbox" id="term2Enabled" checked> Term 2</label></div>
-            <div><label><input type="checkbox" id="term3Enabled" checked> Term 3</label></div>
-            <div class="form-group"><label>Default Term</label><select id="defaultTerm"><option value="1">Term 1</option><option value="2">Term 2</option><option value="3">Term 3</option></select></div>
-            <button id="saveTermsBtn">Save</button>
-          </div>
-          <div class="card">
-            <h3><i class="fas fa-graduation-cap"></i> Grades Management</h3>
-            <div id="gradesList" style="max-height:200px; overflow-y:auto; margin-bottom:16px;"></div>
-            <div class="form-group"><input id="newGradeName" placeholder="e.g., Grade 6"></div>
-            <button id="addGradeBtn">Add Grade</button>
-          </div>
-          <div class="card">
-            <h3><i class="fas fa-comment-dots"></i> Engagement Popup</h3>
-            <div class="form-group"><input id="popupQuestion" placeholder="Question"></div>
-            <div class="form-group"><input id="popupOptions" placeholder="Options (comma separated)"></div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>Trigger</label>
-                <select id="popupTrigger">
-                  <option value="onload">On Page Load</option>
-                  <option value="instant">Instant</option>
-                  <option value="afterdownload">After Download</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label>Delay</label>
-                <input type="number" id="popupDelay" min="0" value="0" placeholder="0">
-              </div>
-              <div class="form-group">
-                <label>Unit</label>
-                <select id="popupDelayUnit">
-                  <option value="seconds">Seconds</option>
-                  <option value="minutes">Minutes</option>
-                </select>
-              </div>
-            </div>
-            <div><label><input type="checkbox" id="popupWhatsapp"> Collect WhatsApp</label></div>
-            <button id="savePopupBtn" style="margin-top:14px;">Save Popup</button>
-          </div>
+          <div class="card"><h3><i class="fas fa-filter"></i> Grade Display</h3><div class="form-group"><label><input type="radio" name="gradeDisplay" value="all" id="showAllGrades" checked> Show all grades</label></div><div class="form-group"><label><input type="radio" name="gradeDisplay" value="content" id="showGradesWithContent"> Only grades with content</label></div><button id="saveGradeDisplayBtn">Save Setting</button></div>
+          <div class="card"><h3><i class="fas fa-envelope"></i> Email Notifications</h3><div class="form-group"><label><input type="checkbox" id="emailNotificationsEnabled"> Send email on new sale</label></div><button id="saveEmailNotificationsBtn">Save</button></div>
+          <div class="card"><h3><i class="fas fa-bullhorn"></i> Scrolling Banner</h3><div class="form-group"><label>Banner Text</label><input id="bannerText" placeholder="Promotional message"></div><div class="form-group"><label><input type="checkbox" id="bannerEnabled"> Enable</label></div><button id="saveBannerBtn">Save</button></div>
+          <div class="card"><h3><i class="fab fa-whatsapp"></i> WhatsApp Button</h3><div class="form-group"><label>Number (254...)</label><input id="waNumber" placeholder="254712345678"></div><div class="form-group"><label>Message</label><input id="waMessage" value="Hello"></div><div class="form-group"><label><input type="checkbox" id="waEnabled"> Enable</label></div><button id="saveWhatsAppBtn">Save</button></div>
+          <div class="card"><h3><i class="fas fa-calendar-alt"></i> Term Visibility</h3><div><label><input type="checkbox" id="term1Enabled" checked> Term 1</label></div><div><label><input type="checkbox" id="term2Enabled" checked> Term 2</label></div><div><label><input type="checkbox" id="term3Enabled" checked> Term 3</label></div><div class="form-group"><label>Default Term</label><select id="defaultTerm"><option value="1">Term 1</option><option value="2">Term 2</option><option value="3">Term 3</option></select></div><button id="saveTermsBtn">Save</button></div>
+          <div class="card"><h3><i class="fas fa-graduation-cap"></i> Grades Management</h3><div id="gradesList" style="max-height:200px; overflow-y:auto; margin-bottom:16px;"></div><div class="form-group"><input id="newGradeName" placeholder="e.g., Grade 6"></div><button id="addGradeBtn">Add Grade</button></div>
+          <div class="card"><h3><i class="fas fa-comment-dots"></i> Engagement Popup</h3><div class="form-group"><input id="popupQuestion" placeholder="Question"></div><div class="form-group"><input id="popupOptions" placeholder="Options (comma separated)"></div><div class="form-row"><div class="form-group"><label>Trigger</label><select id="popupTrigger"><option value="onload">On Page Load</option><option value="instant">Instant</option><option value="afterdownload">After Download</option></select></div><div class="form-group"><label>Delay</label><input type="number" id="popupDelay" min="0" value="0" placeholder="0"></div><div class="form-group"><label>Unit</label><select id="popupDelayUnit"><option value="seconds">Seconds</option><option value="minutes">Minutes</option></select></div></div><div><label><input type="checkbox" id="popupWhatsapp"> Collect WhatsApp</label></div><button id="savePopupBtn" style="margin-top:14px;">Save Popup</button></div>
         </div>
       </div>
 
       <!-- Backup Tab -->
       <div id="tab-backup" class="tab-content">
         <div class="card-grid">
-          <div class="card">
-            <h3><i class="fas fa-download"></i> Backup Data</h3>
-            <p style="margin-bottom:18px; color:#475569;">Download all data as a ZIP archive.</p>
-            <button id="downloadBackupBtn"><i class="fas fa-archive"></i> Download Backup</button>
-          </div>
-          <div class="card">
-            <h3><i class="fas fa-upload"></i> Restore Data</h3>
-            <div class="form-group"><label>Select Backup File</label><input type="file" id="restoreFile" accept=".zip"></div>
-            <button id="restoreBackupBtn"><i class="fas fa-undo-alt"></i> Restore from Backup</button>
-            <p id="restoreStatus" style="margin-top:12px;"></p>
-          </div>
+          <div class="card"><h3><i class="fas fa-download"></i> Backup Data</h3><p style="margin-bottom:18px; color:#475569;">Download all data as a ZIP archive.</p><button id="downloadBackupBtn"><i class="fas fa-archive"></i> Download Backup</button></div>
+          <div class="card"><h3><i class="fas fa-upload"></i> Restore Data</h3><div class="form-group"><label>Select Backup File</label><input type="file" id="restoreFile" accept=".zip"></div><button id="restoreBackupBtn"><i class="fas fa-undo-alt"></i> Restore from Backup</button><p id="restoreStatus" style="margin-top:12px;"></p></div>
         </div>
       </div>
     </div>
@@ -365,6 +268,11 @@
     <div class="modal-content">
       <h3>Edit Scheme</h3>
       <input type="hidden" id="editSchemeId">
+      <div class="form-group"><label>Title</label><input type="text" id="editTitle"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Grade</label><input type="text" id="editGrade"></div>
+        <div class="form-group"><label>Term</label><select id="editTerm"><option value="1">Term 1</option><option value="2">Term 2</option><option value="3">Term 3</option></select></div>
+      </div>
       <div class="form-group"><label>Price (KES)</label><input type="number" id="editPrice"></div>
       <div class="form-group"><label>Weeks</label><input type="number" id="editWeeks"></div>
       <div class="form-row">
@@ -373,51 +281,13 @@
       </div>
       <div class="form-group"><label><input type="checkbox" id="editVisible"> Visible</label></div>
       <div class="form-group"><label>Replace Cover</label><input type="file" id="editCoverFile" accept="image/*"></div>
-      <div style="display:flex; gap:12px; margin-top:24px;">
-        <button id="saveEditBtn">Save Changes</button>
-        <button class="secondary" id="cancelEditBtn">Cancel</button>
-      </div>
+      <div style="display:flex; gap:12px; margin-top:24px;"><button id="saveEditBtn">Save Changes</button><button class="secondary" id="cancelEditBtn">Cancel</button></div>
     </div>
   </div>
 
-  <div id="passwordModal" class="modal">
-    <div class="modal-content">
-      <h3>Change Password</h3>
-      <div class="form-group"><label>New Password</label><input type="password" id="newPassword" placeholder="Minimum 6 characters"></div>
-      <div class="form-group"><label>Confirm Password</label><input type="password" id="confirmPassword"></div>
-      <div style="display:flex; gap:12px;">
-        <button id="savePasswordBtn">Update</button>
-        <button class="secondary" id="cancelPasswordBtn">Cancel</button>
-      </div>
-      <p id="passwordError" style="color:#dc2626; margin-top:14px;"></p>
-    </div>
-  </div>
-
-  <div id="forgotModal" class="modal">
-    <div class="modal-content">
-      <h3>Reset Password</h3>
-      <div id="step1">
-        <p style="margin-bottom:16px;">A reset code will be sent to the admin email.</p>
-        <button id="sendResetCodeBtn">Send Code</button>
-        <p id="resetError" style="color:#dc2626;"></p>
-      </div>
-      <div id="step2" style="display:none;">
-        <div class="form-group"><input id="resetCode" placeholder="6-digit code"></div>
-        <div class="form-group"><input type="password" id="resetNewPassword" placeholder="New password"></div>
-        <button id="resetPasswordBtn">Reset Password</button>
-        <p id="resetStep2Error" style="color:#dc2626;"></p>
-      </div>
-      <button class="secondary" id="closeForgotModalBtn" style="margin-top:20px;">Cancel</button>
-    </div>
-  </div>
-
-  <div id="healthModal" class="modal">
-    <div class="modal-content">
-      <h3>System Health</h3>
-      <div id="healthContent">Loading...</div>
-      <button class="secondary" id="closeHealthModalBtn" style="margin-top:20px;">Close</button>
-    </div>
-  </div>
+  <div id="passwordModal" class="modal"><div class="modal-content"><h3>Change Password</h3><div class="form-group"><label>New Password</label><input type="password" id="newPassword" placeholder="Minimum 6 characters"></div><div class="form-group"><label>Confirm Password</label><input type="password" id="confirmPassword"></div><div style="display:flex; gap:12px;"><button id="savePasswordBtn">Update</button><button class="secondary" id="cancelPasswordBtn">Cancel</button></div><p id="passwordError" style="color:#dc2626; margin-top:14px;"></p></div></div>
+  <div id="forgotModal" class="modal"><div class="modal-content"><h3>Reset Password</h3><div id="step1"><p style="margin-bottom:16px;">A reset code will be sent to the admin email.</p><button id="sendResetCodeBtn">Send Code</button><p id="resetError" style="color:#dc2626;"></p></div><div id="step2" style="display:none;"><div class="form-group"><input id="resetCode" placeholder="6-digit code"></div><div class="form-group"><input type="password" id="resetNewPassword" placeholder="New password"></div><button id="resetPasswordBtn">Reset Password</button><p id="resetStep2Error" style="color:#dc2626;"></p></div><button class="secondary" id="closeForgotModalBtn" style="margin-top:20px;">Cancel</button></div></div>
+  <div id="healthModal" class="modal"><div class="modal-content"><h3>System Health</h3><div id="healthContent">Loading...</div><button class="secondary" id="closeHealthModalBtn" style="margin-top:20px;">Close</button></div></div>
 
   <script>
     (function() {
@@ -425,458 +295,356 @@
       let token = localStorage.getItem('adminToken') || '';
       let subjects = [];
       let allSchemes = [];
+      let selectedFiles = [];
+      let selectedCovers = [];
+
+      const subjectKeywords = {'mathematics':'Mathematics','maths':'Mathematics','math':'Mathematics','english':'English','eng':'English','kiswahili':'Kiswahili','kisw':'Kiswahili','swahili':'Kiswahili','science':'Integrated Science','integrated':'Integrated Science','social':'Social Studies','sst':'Social Studies','cre':'CRE','religious':'CRE','agriculture':'Agriculture','agric':'Agriculture','business':'Business Studies','bst':'Business Studies','home':'Home Science','homescience':'Home Science','computer':'Computer Studies','ict':'Computer Studies','art':'Creative Arts','craft':'Creative Arts','music':'Music','physical':'Physical Education','pe':'Physical Education','french':'French','german':'German','history':'History','geography':'Geography','geo':'Geography','physics':'Physics','chemistry':'Chemistry','chem':'Chemistry','biology':'Biology','bio':'Biology'};
 
       function showToast(msg, isError = false) {
-        const toast = document.createElement('div');
-        toast.className = 'toast' + (isError ? ' error' : '');
-        toast.textContent = msg;
-        document.body.appendChild(toast);
-        setTimeout(() => toast.remove(), 3000);
+        const toast = document.createElement('div'); toast.className = 'toast' + (isError ? ' error' : ''); toast.textContent = msg;
+        document.body.appendChild(toast); setTimeout(() => toast.remove(), 3000);
       }
 
+      function escapeHtml(s) { return String(s).replace(/[&<>]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
       const retryBtn = document.getElementById('retryConnectionBtn');
-      
       async function checkBackend() {
-        const statusEl = document.getElementById('connectionStatus');
-        statusEl.textContent = 'Checking...';
-        statusEl.className = 'status-badge status-offline';
-        retryBtn.style.display = 'none';
-        
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 8000);
-        
+        const statusEl = document.getElementById('connectionStatus'); statusEl.textContent = 'Checking...'; statusEl.className = 'status-badge status-offline'; retryBtn.style.display = 'none';
+        const controller = new AbortController(); const timeoutId = setTimeout(() => controller.abort(), 8000);
         try {
-          const res = await fetch(`${API_BASE}/health`, { signal: controller.signal });
-          clearTimeout(timeoutId);
-          if (res.ok) {
-            statusEl.textContent = 'Online';
-            statusEl.className = 'status-badge status-online';
-          } else {
-            statusEl.textContent = 'Offline';
-            retryBtn.style.display = 'block';
-          }
-        } catch (err) {
-          clearTimeout(timeoutId);
-          statusEl.textContent = 'Offline';
-          retryBtn.style.display = 'block';
-          console.warn('Health check:', err.message);
-        }
+          const res = await fetch(`${API_BASE}/health`, { signal: controller.signal }); clearTimeout(timeoutId);
+          if (res.ok) { statusEl.textContent = 'Online'; statusEl.className = 'status-badge status-online'; }
+          else { statusEl.textContent = 'Offline'; retryBtn.style.display = 'block'; }
+        } catch (err) { clearTimeout(timeoutId); statusEl.textContent = 'Offline'; retryBtn.style.display = 'block'; }
       }
-      
       retryBtn.addEventListener('click', checkBackend);
 
       async function login() {
         const pwd = document.getElementById('adminPassword').value.trim();
         if (!pwd) { document.getElementById('loginError').textContent = 'Enter password'; return; }
         try {
-          const res = await fetch(`${API_BASE}/api/admin/login`, {
-            method: 'POST',
-            headers: {'Content-Type':'application/json'},
-            body: JSON.stringify({password:pwd})
-          });
+          const res = await fetch(`${API_BASE}/api/admin/login`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({password:pwd}) });
           const data = await res.json();
-          if (res.ok) {
-            token = data.token;
-            localStorage.setItem('adminToken', token);
-            showDashboard();
-            loadDashboardData();
-          } else {
-            document.getElementById('loginError').textContent = data.error || 'Invalid password';
-          }
+          if (res.ok) { token = data.token; localStorage.setItem('adminToken', token); showDashboard(); loadDashboardData(); }
+          else { document.getElementById('loginError').textContent = data.error || 'Invalid password'; }
         } catch { document.getElementById('loginError').textContent = 'Network error'; }
       }
 
-      function showDashboard() {
-        document.getElementById('loginPanel').style.display = 'none';
-        document.getElementById('dashboardPanel').style.display = 'block';
-      }
-
-      function logout() {
-        localStorage.removeItem('adminToken');
-        token = '';
-        document.getElementById('loginPanel').style.display = 'block';
-        document.getElementById('dashboardPanel').style.display = 'none';
-      }
+      function showDashboard() { document.getElementById('loginPanel').style.display = 'none'; document.getElementById('dashboardPanel').style.display = 'block'; }
+      function logout() { localStorage.removeItem('adminToken'); token = ''; document.getElementById('loginPanel').style.display = 'block'; document.getElementById('dashboardPanel').style.display = 'none'; }
 
       async function loadDashboardData() {
         try {
-          const statsRes = await fetch(`${API_BASE}/api/admin/stats`, { headers: {'X-Admin-Token':token} });
-          const stats = await statsRes.json();
-          document.getElementById('statVisits').textContent = stats.visits || 0;
-          document.getElementById('statDownloads').textContent = stats.downloads || 0;
-          document.getElementById('statPayments').textContent = (stats.sales || 0).toLocaleString();
-          document.getElementById('statActive').textContent = stats.activeUsers || 0;
-
-          const visitorsRes = await fetch(`${API_BASE}/api/admin/visitors`, { headers: {'X-Admin-Token':token} });
-          const visitors = await visitorsRes.json();
-          const visitorContainer = document.getElementById('visitorLogs');
-          visitorContainer.innerHTML = visitors.slice(-20).reverse().map(v => 
-            `<div>${new Date(v.time).toLocaleString()} - ${v.ip} (${v.device}, ${v.browser})</div>`
-          ).join('') || 'No visitors yet.';
-
+          const statsRes = await fetch(`${API_BASE}/api/admin/stats`, { headers:{'X-Admin-Token':token} }); const stats = await statsRes.json();
+          document.getElementById('statVisits').textContent = stats.visits||0; document.getElementById('statDownloads').textContent = stats.downloads||0;
+          document.getElementById('statPayments').textContent = (stats.sales||0).toLocaleString(); document.getElementById('statActive').textContent = stats.activeUsers||0;
+          const visitorsRes = await fetch(`${API_BASE}/api/admin/visitors`, { headers:{'X-Admin-Token':token} }); const visitors = await visitorsRes.json();
+          document.getElementById('visitorLogs').innerHTML = visitors.slice(-20).reverse().map(v => `<div>${new Date(v.time).toLocaleString()} - ${v.ip} (${v.device}, ${v.browser})</div>`).join('') || 'No visitors yet.';
           await loadSubjects();
-
-          const schemesRes = await fetch(`${API_BASE}/api/admin/schemes`, { headers: {'X-Admin-Token':token} });
-          allSchemes = await schemesRes.json();
-          renderSchemesList(allSchemes);
-          populateBulkSelects(allSchemes);
-          populateFeaturedSelect(allSchemes);
-
-          const settingsRes = await fetch(`${API_BASE}/api/settings`);
-          const settings = await settingsRes.json();
-          document.getElementById('showAllGrades').checked = settings.showAllGrades !== false;
-          document.getElementById('showGradesWithContent').checked = settings.showAllGrades === false;
-
-          try {
-            const emailRes = await fetch(`${API_BASE}/api/admin/settings/email-notifications`, { headers: {'X-Admin-Token':token} });
-            const emailData = await emailRes.json();
-            document.getElementById('emailNotificationsEnabled').checked = emailData.emailNotifications !== false;
-          } catch(e) {}
-
-          const bannerRes = await fetch(`${API_BASE}/api/admin/banner`, { headers: {'X-Admin-Token':token} });
-          const banner = await bannerRes.json();
-          document.getElementById('bannerText').value = banner.text || '';
-          document.getElementById('bannerEnabled').checked = banner.enabled || false;
-
-          const waRes = await fetch(`${API_BASE}/api/admin/whatsapp`, { headers: {'X-Admin-Token':token} });
-          const wa = await waRes.json();
-          document.getElementById('waNumber').value = wa.number || '';
-          document.getElementById('waMessage').value = wa.message || 'Hello';
-          document.getElementById('waEnabled').checked = wa.enabled || false;
-
-          const termsRes = await fetch(`${API_BASE}/api/admin/terms`, { headers: {'X-Admin-Token':token} });
-          const terms = await termsRes.json();
-          document.getElementById('term1Enabled').checked = terms.term1Enabled !== false;
-          document.getElementById('term2Enabled').checked = terms.term2Enabled !== false;
-          document.getElementById('term3Enabled').checked = terms.term3Enabled !== false;
-          document.getElementById('defaultTerm').value = terms.defaultTerm || '1';
-
-          const gradesRes = await fetch(`${API_BASE}/api/admin/grades`, { headers: {'X-Admin-Token':token} });
-          const grades = await gradesRes.json();
-          renderGradesList(grades);
-
-          const popupRes = await fetch(`${API_BASE}/api/admin/popups`, { headers: {'X-Admin-Token':token} });
-          const popups = await popupRes.json();
-          if (popups.length) {
-            const p = popups[0];
-            document.getElementById('popupQuestion').value = p.question || '';
-            document.getElementById('popupOptions').value = (p.options || []).join(', ');
-            document.getElementById('popupTrigger').value = p.trigger || 'onload';
-            document.getElementById('popupWhatsapp').checked = p.collectWhatsapp || false;
-            document.getElementById('popupDelay').value = p.delay || 0;
-            document.getElementById('popupDelayUnit').value = p.delayUnit || 'seconds';
-          }
-
+          const schemesRes = await fetch(`${API_BASE}/api/admin/schemes`, { headers:{'X-Admin-Token':token} }); allSchemes = await schemesRes.json();
+          renderSchemesList(allSchemes); populateBulkSelects(allSchemes); populateFeaturedSelect(allSchemes); populateCoverFilters();
+          const settingsRes = await fetch(`${API_BASE}/api/settings`); const settings = await settingsRes.json();
+          document.getElementById('showAllGrades').checked = settings.showAllGrades !== false; document.getElementById('showGradesWithContent').checked = settings.showAllGrades === false;
+          try { const emailRes = await fetch(`${API_BASE}/api/admin/settings/email-notifications`, { headers:{'X-Admin-Token':token} }); const emailData = await emailRes.json(); document.getElementById('emailNotificationsEnabled').checked = emailData.emailNotifications !== false; } catch(e) {}
+          const bannerRes = await fetch(`${API_BASE}/api/admin/banner`, { headers:{'X-Admin-Token':token} }); const banner = await bannerRes.json(); document.getElementById('bannerText').value = banner.text||''; document.getElementById('bannerEnabled').checked = banner.enabled||false;
+          const waRes = await fetch(`${API_BASE}/api/admin/whatsapp`, { headers:{'X-Admin-Token':token} }); const wa = await waRes.json(); document.getElementById('waNumber').value = wa.number||''; document.getElementById('waMessage').value = wa.message||'Hello'; document.getElementById('waEnabled').checked = wa.enabled||false;
+          const termsRes = await fetch(`${API_BASE}/api/admin/terms`, { headers:{'X-Admin-Token':token} }); const terms = await termsRes.json();
+          document.getElementById('term1Enabled').checked = terms.term1Enabled!==false; document.getElementById('term2Enabled').checked = terms.term2Enabled!==false; document.getElementById('term3Enabled').checked = terms.term3Enabled!==false; document.getElementById('defaultTerm').value = terms.defaultTerm||'1';
+          const gradesRes = await fetch(`${API_BASE}/api/admin/grades`, { headers:{'X-Admin-Token':token} }); const grades = await gradesRes.json(); renderGradesList(grades);
+          const popupRes = await fetch(`${API_BASE}/api/admin/popups`, { headers:{'X-Admin-Token':token} }); const popups = await popupRes.json();
+          if (popups.length) { const p = popups[0]; document.getElementById('popupQuestion').value = p.question||''; document.getElementById('popupOptions').value = (p.options||[]).join(', '); document.getElementById('popupTrigger').value = p.trigger||'onload'; document.getElementById('popupWhatsapp').checked = p.collectWhatsapp||false; document.getElementById('popupDelay').value = p.delay||0; document.getElementById('popupDelayUnit').value = p.delayUnit||'seconds'; }
           loadAnalytics();
         } catch (e) { console.error(e); }
       }
 
-      async function loadSubjects() {
-        try {
-          const res = await fetch(`${API_BASE}/api/admin/subjects`, { headers: {'X-Admin-Token':token} });
-          if (!res.ok) { subjects = []; } else { subjects = await res.json(); }
-        } catch { subjects = []; }
-        renderSubjectList();
-        renderSubjectSelects();
+      async function loadSubjects() { try { const res = await fetch(`${API_BASE}/api/admin/subjects`, { headers:{'X-Admin-Token':token} }); subjects = res.ok ? await res.json() : []; } catch { subjects = []; } renderSubjectList(); renderSubjectSelects(); }
+      function renderSubjectList() { const c = document.getElementById('subjectList'); c.innerHTML = subjects.length ? subjects.map(s => `<div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #edf2f7;"><span>${escapeHtml(s.name)}</span><button class="danger small" onclick="deleteSubject('${s.id}')"><i class="fas fa-trash"></i></button></div>`).join('') : '<p style="color:#64748b; text-align:center;">No subjects yet.</p>'; }
+      function renderSubjectSelects() { const opts = subjects.map(s => `<option value="${escapeHtml(s.name)}">${escapeHtml(s.name)}</option>`).join(''); document.getElementById('schemeSubject').innerHTML = opts; const coverSubject = document.getElementById('coverSubjectSelect'); if(coverSubject) coverSubject.innerHTML = '<option value="">Select Subject</option>' + opts; }
+      function renderSchemesList(schemes) { const c = document.getElementById('allSchemesList'); c.innerHTML = schemes.length ? schemes.map(s => `<div class="scheme-item"><div class="scheme-info"><h4>${escapeHtml(s.title)}</h4><small>${escapeHtml(s.grade)} | ${escapeHtml(s.subject)} | Term ${s.term} | KES ${s.price} | ${s.visible?'✅':'👁️'}</small>${s.publishAt?`<small>📅 Publishes: ${new Date(s.publishAt).toLocaleString()}</small>`:''}</div><div class="scheme-actions"><button onclick="editScheme('${s.id}')" class="small"><i class="fas fa-edit"></i> Edit</button><button class="danger small" onclick="deleteScheme('${s.id}')"><i class="fas fa-trash"></i> Delete</button></div></div>`).join('') : '<p style="color:#64748b; text-align:center;">No schemes yet.</p>'; }
+      function populateBulkSelects(schemes) { const opts = schemes.map(s => `<option value="${s.id}">${escapeHtml(s.title)} (${s.grade}) - KES ${s.price}</option>`).join(''); document.getElementById('bulkSchemeSelect').innerHTML = opts; document.getElementById('bulkVisibilitySelect').innerHTML = opts; }
+      function populateFeaturedSelect(schemes) { fetch(`${API_BASE}/api/admin/schemes/featured`,{headers:{'X-Admin-Token':token}}).then(r=>r.json()).then(d=>{ const ids=d.featuredSchemeIds||[]; document.getElementById('featuredSchemeSelect').innerHTML = schemes.map(s=>`<option value="${s.id}" ${ids.includes(s.id)?'selected':''}>${escapeHtml(s.title)} (${s.grade})</option>`).join(''); }); }
+      function renderGradesList(grades) { const c = document.getElementById('gradesList'); c.innerHTML = grades.length ? grades.map(g=>`<div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #edf2f7;"><span>${escapeHtml(g.name)}</span><button class="danger small" onclick="deleteGrade('${g.id}')"><i class="fas fa-trash"></i></button></div>`).join('') : '<p style="color:#64748b;">No grades.</p>'; }
+      async function loadAnalytics() { try { const res = await fetch(`${API_BASE}/api/admin/analytics/downloads`,{headers:{'X-Admin-Token':token}}); const data = await res.json(); document.getElementById('analyticsList').innerHTML = data.slice(0,20).map(s=>`<div style="display:flex; justify-content:space-between; padding:8px 0;"><span>${escapeHtml(s.title)}</span><span>${s.downloads} (KES ${s.revenue})</span></div>`).join(''); } catch(e) {} }
+
+      function populateCoverFilters() {
+        fetch(`${API_BASE}/api/admin/grades`, { headers:{'X-Admin-Token':token} }).then(r=>r.json()).then(grades=>{ document.getElementById('coverGradeSelect').innerHTML = '<option value="">Select Grade</option>' + grades.filter(g=>g.active).map(g=>`<option value="${g.name}">${g.name}</option>`).join(''); });
       }
 
-      function renderSubjectList() {
-        const container = document.getElementById('subjectList');
-        if (!subjects.length) { container.innerHTML = '<p style="color:#64748b; text-align:center;">No subjects yet.</p>'; return; }
-        container.innerHTML = subjects.map(s => `<div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #edf2f7;"><span>${escapeHtml(s.name)}</span><button class="danger small" onclick="deleteSubject('${s.id}')"><i class="fas fa-trash"></i></button></div>`).join('');
-      }
-
-      function renderSubjectSelects() {
-        const options = subjects.map(s => `<option value="${escapeHtml(s.name)}">${escapeHtml(s.name)}</option>`).join('');
-        document.getElementById('schemeSubject').innerHTML = options;
-        document.getElementById('bulkSubject').innerHTML = options;
-      }
-
-      function renderSchemesList(schemes) {
-        const container = document.getElementById('allSchemesList');
-        if (!schemes.length) { container.innerHTML = '<p style="color:#64748b; text-align:center;">No schemes yet.</p>'; return; }
-        container.innerHTML = schemes.map(s => `
-          <div class="scheme-item">
-            <div class="scheme-info">
-              <h4>${escapeHtml(s.title)}</h4>
-              <small>${escapeHtml(s.grade)} | ${escapeHtml(s.subject)} | Term ${s.term} | KES ${s.price} | ${s.visible ? '✅' : '👁️'}</small>
-              ${s.publishAt ? `<small>📅 Publishes: ${new Date(s.publishAt).toLocaleString()}</small>` : ''}
-            </div>
-            <div class="scheme-actions">
-              <button onclick="editScheme('${s.id}')" class="small"><i class="fas fa-edit"></i> Edit</button>
-              <button class="danger small" onclick="deleteScheme('${s.id}')"><i class="fas fa-trash"></i> Delete</button>
-            </div>
-          </div>
-        `).join('');
-      }
-
-      function populateBulkSelects(schemes) {
-        const options = schemes.map(s => `<option value="${s.id}">${escapeHtml(s.title)} (${s.grade}) - KES ${s.price}</option>`).join('');
-        document.getElementById('bulkSchemeSelect').innerHTML = options;
-        document.getElementById('bulkVisibilitySelect').innerHTML = options;
-      }
-
-      function populateFeaturedSelect(schemes) {
-        const select = document.getElementById('featuredSchemeSelect');
-        fetch(`${API_BASE}/api/admin/schemes/featured`, { headers: {'X-Admin-Token':token} })
-          .then(r => r.json())
-          .then(data => {
-            const featuredIds = data.featuredSchemeIds || [];
-            select.innerHTML = schemes.map(s => `<option value="${s.id}" ${featuredIds.includes(s.id) ? 'selected' : ''}>${escapeHtml(s.title)} (${s.grade})</option>`).join('');
-          });
-      }
-
-      function renderGradesList(grades) {
-        const container = document.getElementById('gradesList');
-        if (!grades.length) { container.innerHTML = '<p style="color:#64748b;">No grades.</p>'; return; }
-        container.innerHTML = grades.map(g => `<div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #edf2f7;"><span>${escapeHtml(g.name)}</span><button class="danger small" onclick="deleteGrade('${g.id}')"><i class="fas fa-trash"></i></button></div>`).join('');
-      }
-
-      async function loadAnalytics() {
-        try {
-          const res = await fetch(`${API_BASE}/api/admin/analytics/downloads`, { headers: {'X-Admin-Token':token} });
-          const data = await res.json();
-          document.getElementById('analyticsList').innerHTML = data.slice(0,20).map(s => `<div style="display:flex; justify-content:space-between; padding:8px 0;"><span>${escapeHtml(s.title)}</span><span>${s.downloads} (KES ${s.revenue})</span></div>`).join('');
-        } catch(e) {}
-      }
-
-      window.deleteSubject = async (id) => { if(confirm('Delete?')) { await fetch(`${API_BASE}/api/admin/subjects/${id}`, { method:'DELETE', headers:{'X-Admin-Token':token} }); loadDashboardData(); } };
-      window.deleteScheme = async (id) => { if(confirm('Delete?')) { await fetch(`${API_BASE}/api/admin/schemes/${id}`, { method:'DELETE', headers:{'X-Admin-Token':token} }); loadDashboardData(); } };
-      window.deleteGrade = async (id) => { if(confirm('Delete?')) { await fetch(`${API_BASE}/api/admin/grades/${id}`, { method:'DELETE', headers:{'X-Admin-Token':token} }); loadDashboardData(); } };
+      window.deleteSubject = async (id) => { if(confirm('Delete?')) { await fetch(`${API_BASE}/api/admin/subjects/${id}`,{method:'DELETE',headers:{'X-Admin-Token':token}}); loadDashboardData(); } };
+      window.deleteScheme = async (id) => { if(confirm('Delete?')) { await fetch(`${API_BASE}/api/admin/schemes/${id}`,{method:'DELETE',headers:{'X-Admin-Token':token}}); loadDashboardData(); } };
+      window.deleteGrade = async (id) => { if(confirm('Delete?')) { await fetch(`${API_BASE}/api/admin/grades/${id}`,{method:'DELETE',headers:{'X-Admin-Token':token}}); loadDashboardData(); } };
       window.editScheme = (id) => {
-        const scheme = allSchemes.find(s => s.id === id);
-        if (!scheme) return;
-        document.getElementById('editSchemeId').value = id;
-        document.getElementById('editPrice').value = scheme.price;
-        document.getElementById('editWeeks').value = scheme.weeks || '';
-        document.getElementById('editVisible').checked = scheme.visible !== false;
-        document.getElementById('editPublishAt').value = scheme.publishAt?.slice(0,16) || '';
-        document.getElementById('editUnpublishAt').value = scheme.unpublishAt?.slice(0,16) || '';
-        document.getElementById('editCoverFile').value = '';
-        document.getElementById('editModal').classList.add('open');
+        const scheme = allSchemes.find(s=>s.id===id); if(!scheme) return;
+        document.getElementById('editSchemeId').value = id; document.getElementById('editTitle').value = scheme.title||''; document.getElementById('editGrade').value = scheme.grade||'';
+        document.getElementById('editTerm').value = scheme.term||'1'; document.getElementById('editPrice').value = scheme.price; document.getElementById('editWeeks').value = scheme.weeks||'';
+        document.getElementById('editVisible').checked = scheme.visible!==false; document.getElementById('editPublishAt').value = scheme.publishAt?.slice(0,16)||''; document.getElementById('editUnpublishAt').value = scheme.unpublishAt?.slice(0,16)||'';
+        document.getElementById('editCoverFile').value = ''; document.getElementById('editModal').classList.add('open');
       };
 
-      // Event Listeners
+      // ----- EVENT LISTENERS -----
       document.getElementById('loginBtn').addEventListener('click', login);
       document.getElementById('logoutBtn').addEventListener('click', logout);
-      document.getElementById('adminPassword').addEventListener('keypress', e => { if(e.key==='Enter') login(); });
-      document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', function() {
-        document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
-        document.querySelectorAll('.tab-content').forEach(x => x.classList.remove('active'));
-        this.classList.add('active');
-        document.getElementById(`tab-${this.dataset.tab}`).classList.add('active');
-      }));
+      document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',function(){ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active')); document.querySelectorAll('.tab-content').forEach(x=>x.classList.remove('active')); this.classList.add('active'); document.getElementById(`tab-${this.dataset.tab}`).classList.add('active'); }));
+      document.getElementById('showSingleUploadBtn').addEventListener('click', ()=>{ document.getElementById('uploadForm').style.display='block'; document.getElementById('bulkUploadForm').style.display='none'; });
+      document.getElementById('showBulkUploadBtn').addEventListener('click', ()=>{ document.getElementById('uploadForm').style.display='none'; document.getElementById('bulkUploadForm').style.display='block'; });
+      document.getElementById('selectDocsBtn').addEventListener('click', ()=>document.getElementById('bulkDocuments').click());
+      document.getElementById('selectCoversBtn').addEventListener('click', ()=>document.getElementById('bulkCovers').click());
+      document.getElementById('dropZone').addEventListener('click', ()=>document.getElementById('bulkDocuments').click());
 
-      document.getElementById('showSingleUploadBtn').addEventListener('click', () => { document.getElementById('uploadForm').style.display='block'; document.getElementById('bulkUploadForm').style.display='none'; });
-      document.getElementById('showBulkUploadBtn').addEventListener('click', () => { document.getElementById('uploadForm').style.display='none'; document.getElementById('bulkUploadForm').style.display='block'; });
-      document.getElementById('selectDocsBtn').addEventListener('click', () => document.getElementById('bulkDocuments').click());
-      document.getElementById('selectCoversBtn').addEventListener('click', () => document.getElementById('bulkCovers').click());
-      document.getElementById('dropZone').addEventListener('click', () => document.getElementById('bulkDocuments').click());
-      document.getElementById('bulkDocuments').addEventListener('change', () => { document.getElementById('selectedFilesList').innerHTML = `<p>${document.getElementById('bulkDocuments').files.length} document(s) selected.</p>`; });
-
-      document.getElementById('addSubjectBtn').addEventListener('click', async () => {
+      // Add Subject
+      document.getElementById('addSubjectBtn').addEventListener('click', async ()=>{
         const name = document.getElementById('newSubjectName').value.trim();
-        if (!name) return showToast('Enter name', true);
-        const res = await fetch(`${API_BASE}/api/admin/subjects`, { method:'POST', headers:{'Content-Type':'application/json','X-Admin-Token':token}, body:JSON.stringify({name}) });
-        if (res.ok) { document.getElementById('newSubjectName').value = ''; loadDashboardData(); showToast('Subject added'); }
-        else { const d = await res.json(); showToast(d.error || 'Failed', true); }
+        if(!name) return showToast('Enter subject name', true);
+        try {
+          const res = await fetch(`${API_BASE}/api/admin/subjects`, { method:'POST', headers:{'Content-Type':'application/json','X-Admin-Token':token}, body:JSON.stringify({name}) });
+          if(res.ok) { document.getElementById('newSubjectName').value=''; loadDashboardData(); showToast('Subject added'); }
+          else { const d = await res.json(); showToast(d.error||'Failed', true); }
+        } catch(e) { showToast('Network error', true); }
       });
 
-      document.getElementById('clearVisitorsBtn').addEventListener('click', async () => { if(confirm('Clear?')) { await fetch(`${API_BASE}/api/admin/visitors/clear`, { method:'DELETE', headers:{'X-Admin-Token':token} }); loadDashboardData(); } });
+      // Clear Visitors
+      document.getElementById('clearVisitorsBtn').addEventListener('click', async ()=>{
+        if(!confirm('Clear all visitor logs?')) return;
+        try {
+          const res = await fetch(`${API_BASE}/api/admin/visitors/clear`, { method:'DELETE', headers:{'X-Admin-Token':token} });
+          if(res.ok) { loadDashboardData(); showToast('Logs cleared'); }
+          else showToast('Failed', true);
+        } catch(e) { showToast('Network error', true); }
+      });
 
-      document.getElementById('saveGradeDisplayBtn').addEventListener('click', async () => {
-        await fetch(`${API_BASE}/api/admin/settings/grade-display`, { method:'PATCH', headers:{'Content-Type':'application/json','X-Admin-Token':token}, body:JSON.stringify({showAllGrades: document.getElementById('showAllGrades').checked}) });
-        showToast('Saved');
+      // Change Password Modal
+      document.getElementById('changePasswordBtn').addEventListener('click', ()=> document.getElementById('passwordModal').classList.add('open'));
+      document.getElementById('cancelPasswordBtn').addEventListener('click', ()=> document.getElementById('passwordModal').classList.remove('open'));
+      document.getElementById('savePasswordBtn').addEventListener('click', async ()=>{
+        const np = document.getElementById('newPassword').value.trim(), cp = document.getElementById('confirmPassword').value.trim();
+        if(np.length<6) return showToast('Password must be at least 6 chars', true);
+        if(np!==cp) return showToast('Passwords do not match', true);
+        try {
+          const res = await fetch(`${API_BASE}/api/admin/change-password`, { method:'POST', headers:{'Content-Type':'application/json','X-Admin-Token':token}, body:JSON.stringify({newPassword:np}) });
+          if(res.ok) { document.getElementById('passwordModal').classList.remove('open'); showToast('Password updated'); }
+          else { const d=await res.json(); showToast(d.error||'Failed', true); }
+        } catch(e) { showToast('Network error', true); }
       });
-      document.getElementById('saveEmailNotificationsBtn').addEventListener('click', async () => {
-        await fetch(`${API_BASE}/api/admin/settings/email-notifications`, { method:'PATCH', headers:{'Content-Type':'application/json','X-Admin-Token':token}, body:JSON.stringify({enabled: document.getElementById('emailNotificationsEnabled').checked}) });
-        showToast('Saved');
+
+      // Forgot Password Flow
+      document.getElementById('forgotPasswordBtn').addEventListener('click', ()=> document.getElementById('forgotModal').classList.add('open'));
+      document.getElementById('closeForgotModalBtn').addEventListener('click', ()=> document.getElementById('forgotModal').classList.remove('open'));
+      document.getElementById('sendResetCodeBtn').addEventListener('click', async ()=>{
+        try {
+          const res = await fetch(`${API_BASE}/api/admin/forgot-password`, { method:'POST' });
+          if(res.ok) { document.getElementById('step1').style.display='none'; document.getElementById('step2').style.display='block'; showToast('Code sent to admin email'); }
+          else { const d=await res.json(); document.getElementById('resetError').textContent=d.error||'Failed'; }
+        } catch(e) { document.getElementById('resetError').textContent='Network error'; }
       });
-      document.getElementById('saveBannerBtn').addEventListener('click', async () => {
-        await fetch(`${API_BASE}/api/admin/banner`, { method:'POST', headers:{'Content-Type':'application/json','X-Admin-Token':token}, body:JSON.stringify({text: document.getElementById('bannerText').value, enabled: document.getElementById('bannerEnabled').checked}) });
-        showToast('Saved');
+      document.getElementById('resetPasswordBtn').addEventListener('click', async ()=>{
+        const code = document.getElementById('resetCode').value.trim(), np = document.getElementById('resetNewPassword').value.trim();
+        if(!code||np.length<6) return showToast('Enter valid code and password (6+ chars)', true);
+        try {
+          const res = await fetch(`${API_BASE}/api/admin/reset-password`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({code, newPassword:np}) });
+          if(res.ok) { document.getElementById('forgotModal').classList.remove('open'); showToast('Password reset. You can now login.'); }
+          else { const d=await res.json(); document.getElementById('resetStep2Error').textContent=d.error||'Failed'; }
+        } catch(e) { document.getElementById('resetStep2Error').textContent='Network error'; }
       });
-      document.getElementById('saveWhatsAppBtn').addEventListener('click', async () => {
-        await fetch(`${API_BASE}/api/admin/whatsapp`, { method:'POST', headers:{'Content-Type':'application/json','X-Admin-Token':token}, body:JSON.stringify({number: document.getElementById('waNumber').value, message: document.getElementById('waMessage').value, enabled: document.getElementById('waEnabled').checked}) });
-        showToast('Saved');
+
+      // Health Check
+      document.getElementById('healthCheckBtn').addEventListener('click', async ()=>{
+        document.getElementById('healthModal').classList.add('open');
+        document.getElementById('healthContent').innerHTML = 'Loading...';
+        try {
+          const res = await fetch(`${API_BASE}/api/admin/health`, { headers:{'X-Admin-Token':token} });
+          const data = await res.json();
+          document.getElementById('healthContent').innerHTML = `<p>B2: ${data.b2?.status||'unknown'}</p><p>Schemes: ${data.database?.schemes||0}</p><p>Subjects: ${data.database?.subjects||0}</p>`;
+        } catch(e) { document.getElementById('healthContent').innerHTML = 'Error loading health data.'; }
       });
-      document.getElementById('saveTermsBtn').addEventListener('click', async () => {
-        await fetch(`${API_BASE}/api/admin/terms`, { method:'POST', headers:{'Content-Type':'application/json','X-Admin-Token':token}, body:JSON.stringify({
-          term1Enabled: document.getElementById('term1Enabled').checked, term2Enabled: document.getElementById('term2Enabled').checked, term3Enabled: document.getElementById('term3Enabled').checked, defaultTerm: document.getElementById('defaultTerm').value
-        })});
-        showToast('Saved');
+      document.getElementById('closeHealthModalBtn').addEventListener('click', ()=> document.getElementById('healthModal').classList.remove('open'));
+
+      // Settings saves
+      document.getElementById('saveGradeDisplayBtn').addEventListener('click', async ()=>{
+        const showAll = document.getElementById('showAllGrades').checked;
+        try {
+          await fetch(`${API_BASE}/api/admin/settings/grade-display`, { method:'PATCH', headers:{'Content-Type':'application/json','X-Admin-Token':token}, body:JSON.stringify({showAllGrades:showAll}) });
+          showToast('Setting saved');
+        } catch(e) { showToast('Failed', true); }
       });
-      document.getElementById('addGradeBtn').addEventListener('click', async () => {
+      document.getElementById('saveEmailNotificationsBtn').addEventListener('click', async ()=>{
+        const enabled = document.getElementById('emailNotificationsEnabled').checked;
+        try {
+          await fetch(`${API_BASE}/api/admin/settings/email-notifications`, { method:'PATCH', headers:{'Content-Type':'application/json','X-Admin-Token':token}, body:JSON.stringify({enabled}) });
+          showToast('Saved');
+        } catch(e) { showToast('Failed', true); }
+      });
+      document.getElementById('saveBannerBtn').addEventListener('click', async ()=>{
+        const text = document.getElementById('bannerText').value, enabled = document.getElementById('bannerEnabled').checked;
+        try {
+          await fetch(`${API_BASE}/api/admin/banner`, { method:'POST', headers:{'Content-Type':'application/json','X-Admin-Token':token}, body:JSON.stringify({text, enabled}) });
+          showToast('Banner saved');
+        } catch(e) { showToast('Failed', true); }
+      });
+      document.getElementById('saveWhatsAppBtn').addEventListener('click', async ()=>{
+        const number = document.getElementById('waNumber').value, message = document.getElementById('waMessage').value, enabled = document.getElementById('waEnabled').checked;
+        try {
+          await fetch(`${API_BASE}/api/admin/whatsapp`, { method:'POST', headers:{'Content-Type':'application/json','X-Admin-Token':token}, body:JSON.stringify({number, message, enabled}) });
+          showToast('WhatsApp settings saved');
+        } catch(e) { showToast('Failed', true); }
+      });
+      document.getElementById('saveTermsBtn').addEventListener('click', async ()=>{
+        const t1 = document.getElementById('term1Enabled').checked, t2 = document.getElementById('term2Enabled').checked, t3 = document.getElementById('term3Enabled').checked, def = document.getElementById('defaultTerm').value;
+        try {
+          await fetch(`${API_BASE}/api/admin/terms`, { method:'POST', headers:{'Content-Type':'application/json','X-Admin-Token':token}, body:JSON.stringify({term1Enabled:t1, term2Enabled:t2, term3Enabled:t3, defaultTerm:def}) });
+          showToast('Terms saved');
+        } catch(e) { showToast('Failed', true); }
+      });
+      document.getElementById('addGradeBtn').addEventListener('click', async ()=>{
         const name = document.getElementById('newGradeName').value.trim();
-        if (!name) return showToast('Enter name', true);
-        await fetch(`${API_BASE}/api/admin/grades`, { method:'POST', headers:{'Content-Type':'application/json','X-Admin-Token':token}, body:JSON.stringify({name}) });
-        document.getElementById('newGradeName').value = ''; loadDashboardData();
+        if(!name) return showToast('Enter grade name', true);
+        try {
+          const res = await fetch(`${API_BASE}/api/admin/grades`, { method:'POST', headers:{'Content-Type':'application/json','X-Admin-Token':token}, body:JSON.stringify({name}) });
+          if(res.ok) { document.getElementById('newGradeName').value=''; loadDashboardData(); showToast('Grade added'); }
+          else { const d=await res.json(); showToast(d.error||'Failed', true); }
+        } catch(e) { showToast('Network error', true); }
       });
-      document.getElementById('savePopupBtn').addEventListener('click', async () => {
-        const question = document.getElementById('popupQuestion').value.trim();
-        const options = document.getElementById('popupOptions').value.split(',').map(s=>s.trim()).filter(s=>s);
-        const trigger = document.getElementById('popupTrigger').value;
-        const collectWhatsapp = document.getElementById('popupWhatsapp').checked;
-        const delay = document.getElementById('popupDelay').value;
-        const delayUnit = document.getElementById('popupDelayUnit').value;
-        if (!question) return showToast('Enter question', true);
-        await fetch(`${API_BASE}/api/admin/popups`, { method:'POST', headers:{'Content-Type':'application/json','X-Admin-Token':token}, body:JSON.stringify({question, options, trigger, collectWhatsapp, delay, delayUnit}) });
-        showToast('Saved');
-      });
-
-      document.getElementById('applyBulkPriceBtn').addEventListener('click', async () => {
-        const ids = Array.from(document.getElementById('bulkSchemeSelect').selectedOptions).map(o=>o.value);
-        const amount = document.getElementById('bulkPriceAmount').value;
-        const op = document.getElementById('bulkPriceOp').value;
-        if (!ids.length || !amount) return showToast('Select schemes and amount', true);
-        const res = await fetch(`${API_BASE}/api/admin/schemes/bulk-price`, { method:'POST', headers:{'Content-Type':'application/json','X-Admin-Token':token}, body:JSON.stringify({schemeIds:ids, price:Number(amount), operation:op}) });
-        const d = await res.json(); showToast(`Updated ${d.updated}`); loadDashboardData();
-      });
-      document.getElementById('applyBulkVisibilityBtn').addEventListener('click', async () => {
-        const ids = Array.from(document.getElementById('bulkVisibilitySelect').selectedOptions).map(o=>o.value);
-        const visible = document.getElementById('bulkVisibilityValue').value === 'true';
-        if (!ids.length) return showToast('Select schemes', true);
-        const res = await fetch(`${API_BASE}/api/admin/schemes/bulk-visibility`, { method:'POST', headers:{'Content-Type':'application/json','X-Admin-Token':token}, body:JSON.stringify({schemeIds:ids, visible}) });
-        const d = await res.json(); showToast(`Updated ${d.updated}`); loadDashboardData();
-      });
-      document.getElementById('saveFeaturedBtn').addEventListener('click', async () => {
-        const ids = Array.from(document.getElementById('featuredSchemeSelect').selectedOptions).map(o=>o.value);
-        await fetch(`${API_BASE}/api/admin/schemes/featured`, { method:'POST', headers:{'Content-Type':'application/json','X-Admin-Token':token}, body:JSON.stringify({schemeIds:ids}) });
-        showToast('Saved');
+      document.getElementById('savePopupBtn').addEventListener('click', async ()=>{
+        const question = document.getElementById('popupQuestion').value, optionsStr = document.getElementById('popupOptions').value, trigger = document.getElementById('popupTrigger').value, collectWhatsapp = document.getElementById('popupWhatsapp').checked, delay = document.getElementById('popupDelay').value, delayUnit = document.getElementById('popupDelayUnit').value;
+        const options = optionsStr.split(',').map(s=>s.trim()).filter(s=>s);
+        try {
+          await fetch(`${API_BASE}/api/admin/popups`, { method:'POST', headers:{'Content-Type':'application/json','X-Admin-Token':token}, body:JSON.stringify({question, options, trigger, collectWhatsapp, delay:Number(delay), delayUnit}) });
+          showToast('Popup saved');
+        } catch(e) { showToast('Failed', true); }
       });
 
-      document.getElementById('exportSalesBtn').addEventListener('click', () => window.open(`${API_BASE}/api/admin/sales/export?token=${token}`));
-      document.getElementById('exportBackupBtn').addEventListener('click', () => window.open(`${API_BASE}/api/admin/backup?token=${token}`));
-      document.getElementById('downloadBackupBtn').addEventListener('click', () => window.open(`${API_BASE}/api/admin/backup?token=${token}`));
-      document.getElementById('restoreBackupBtn').addEventListener('click', async () => {
+      // Bulk operations
+      document.getElementById('applyBulkPriceBtn').addEventListener('click', async ()=>{
+        const select = document.getElementById('bulkSchemeSelect'), schemeIds = Array.from(select.selectedOptions).map(o=>o.value), operation = document.getElementById('bulkPriceOp').value, price = document.getElementById('bulkPriceAmount').value;
+        if(!schemeIds.length) return showToast('Select schemes', true);
+        try {
+          const res = await fetch(`${API_BASE}/api/admin/schemes/bulk-price`, { method:'POST', headers:{'Content-Type':'application/json','X-Admin-Token':token}, body:JSON.stringify({schemeIds, price:Number(price), operation}) });
+          const d = await res.json();
+          if(res.ok) { showToast(`Updated ${d.updated} schemes`); loadDashboardData(); }
+          else showToast(d.error||'Failed', true);
+        } catch(e) { showToast('Network error', true); }
+      });
+      document.getElementById('applyBulkVisibilityBtn').addEventListener('click', async ()=>{
+        const select = document.getElementById('bulkVisibilitySelect'), schemeIds = Array.from(select.selectedOptions).map(o=>o.value), visible = document.getElementById('bulkVisibilityValue').value === 'true';
+        if(!schemeIds.length) return showToast('Select schemes', true);
+        try {
+          const res = await fetch(`${API_BASE}/api/admin/schemes/bulk-visibility`, { method:'POST', headers:{'Content-Type':'application/json','X-Admin-Token':token}, body:JSON.stringify({schemeIds, visible}) });
+          const d = await res.json();
+          if(res.ok) { showToast(`Updated ${d.updated} schemes`); loadDashboardData(); }
+          else showToast(d.error||'Failed', true);
+        } catch(e) { showToast('Network error', true); }
+      });
+      document.getElementById('saveFeaturedBtn').addEventListener('click', async ()=>{
+        const select = document.getElementById('featuredSchemeSelect'), schemeIds = Array.from(select.selectedOptions).map(o=>o.value);
+        try {
+          await fetch(`${API_BASE}/api/admin/schemes/featured`, { method:'POST', headers:{'Content-Type':'application/json','X-Admin-Token':token}, body:JSON.stringify({schemeIds}) });
+          showToast('Featured saved');
+        } catch(e) { showToast('Failed', true); }
+      });
+
+      // Bulk Cover Assignment
+      const previewBtn = document.getElementById('previewCoverAssignBtn'), applyCoverBtn = document.getElementById('applyBulkCoverBtn'), coverFiles = document.getElementById('bulkCoverFiles'), previewInfo = document.getElementById('coverPreviewInfo'), coverStatus = document.getElementById('bulkCoverStatus');
+      previewBtn.addEventListener('click', ()=>{
+        const grade = document.getElementById('coverGradeSelect').value, term = document.getElementById('coverTermSelect').value, subject = document.getElementById('coverSubjectSelect').value;
+        if(!grade||!term||!subject) return showToast('Select grade, term, and subject', true);
+        const matching = allSchemes.filter(s=>s.grade===grade && s.term===Number(term) && s.subject===subject);
+        const fileCount = coverFiles.files.length;
+        previewInfo.innerHTML = `Found <strong>${matching.length}</strong> schemes. You selected <strong>${fileCount}</strong> cover image(s).<br>Covers will be assigned to the first ${Math.min(fileCount, matching.length)} schemes (alphabetically by title).`;
+      });
+      applyCoverBtn.addEventListener('click', async ()=>{
+        const grade = document.getElementById('coverGradeSelect').value, term = document.getElementById('coverTermSelect').value, subject = document.getElementById('coverSubjectSelect').value, files = coverFiles.files;
+        if(!grade||!term||!subject) return showToast('Select grade, term, and subject', true);
+        if(!files.length) return showToast('Select cover images', true);
+        const fd = new FormData(); fd.append('grade', grade); fd.append('term', term); fd.append('subject', subject);
+        for(let i=0; i<files.length; i++) fd.append('covers', files[i]);
+        applyCoverBtn.disabled = true; coverStatus.textContent = 'Uploading...';
+        try {
+          const res = await fetch(`${API_BASE}/api/admin/schemes/bulk-cover`, { method:'POST', headers:{'X-Admin-Token':token}, body:fd });
+          const data = await res.json();
+          if(res.ok) { showToast(`Covers assigned to ${data.assigned} schemes`); coverFiles.value=''; previewInfo.innerHTML=''; loadDashboardData(); }
+          else showToast(data.error||'Upload failed', true);
+        } catch(e) { showToast('Network error', true); }
+        finally { applyCoverBtn.disabled = false; coverStatus.textContent = ''; }
+      });
+
+      // Edit Save
+      document.getElementById('saveEditBtn').addEventListener('click', async ()=>{
+        const id = document.getElementById('editSchemeId').value, title = document.getElementById('editTitle').value.trim(), grade = document.getElementById('editGrade').value.trim(), term = document.getElementById('editTerm').value, price = document.getElementById('editPrice').value, weeks = document.getElementById('editWeeks').value, visible = document.getElementById('editVisible').checked, publishAt = document.getElementById('editPublishAt').value, unpublishAt = document.getElementById('editUnpublishAt').value, coverFile = document.getElementById('editCoverFile').files[0];
+        if(!title||!grade) return showToast('Title and Grade required', true);
+        const res = await fetch(`${API_BASE}/api/admin/schemes/${id}`, { method:'PATCH', headers:{'Content-Type':'application/json','X-Admin-Token':token}, body:JSON.stringify({title, grade, term:Number(term), price:Number(price), weeks:Number(weeks)||null, visible, publishAt: publishAt||null, unpublishAt: unpublishAt||null}) });
+        if(coverFile) { const fd = new FormData(); fd.append('cover', coverFile); await fetch(`${API_BASE}/api/admin/schemes/${id}/cover`, { method:'POST', headers:{'X-Admin-Token':token}, body:fd }); }
+        if(res.ok) { document.getElementById('editModal').classList.remove('open'); loadDashboardData(); showToast('Scheme updated'); }
+        else { const d = await res.json(); showToast(d.error||'Update failed', true); }
+      });
+      document.getElementById('cancelEditBtn').addEventListener('click', ()=>document.getElementById('editModal').classList.remove('open'));
+
+      // Export & Backup
+      document.getElementById('exportSalesBtn').addEventListener('click', ()=> window.open(`${API_BASE}/api/admin/sales/export?token=${encodeURIComponent(token)}`, '_blank'));
+      document.getElementById('exportBackupBtn').addEventListener('click', ()=> window.open(`${API_BASE}/api/admin/backup?token=${encodeURIComponent(token)}`, '_blank'));
+      document.getElementById('downloadBackupBtn').addEventListener('click', ()=> window.open(`${API_BASE}/api/admin/backup?token=${encodeURIComponent(token)}`, '_blank'));
+      document.getElementById('restoreBackupBtn').addEventListener('click', async ()=>{
         const file = document.getElementById('restoreFile').files[0];
-        if (!file) return showToast('Select file', true);
+        if(!file) return showToast('Select a backup file', true);
         const fd = new FormData(); fd.append('backup', file);
-        const res = await fetch(`${API_BASE}/api/admin/restore`, { method:'POST', headers:{'X-Admin-Token':token}, body:fd });
-        if (res.ok) { showToast('Restored! Reloading...'); setTimeout(()=>location.reload(),2000); }
-        else showToast('Failed', true);
+        const status = document.getElementById('restoreStatus');
+        status.textContent = 'Restoring...';
+        try {
+          const res = await fetch(`${API_BASE}/api/admin/restore`, { method:'POST', headers:{'X-Admin-Token':token}, body:fd });
+          if(res.ok) { status.textContent = 'Restore successful. Reloading...'; setTimeout(()=> location.reload(), 2000); }
+          else { const d=await res.json(); status.textContent = d.error||'Restore failed'; }
+        } catch(e) { status.textContent = 'Network error'; }
       });
 
-      document.getElementById('healthCheckBtn').addEventListener('click', async () => {
-        const modal = document.getElementById('healthModal'), content = document.getElementById('healthContent');
-        modal.classList.add('open'); content.innerHTML = 'Loading...';
-        const res = await fetch(`${API_BASE}/api/admin/health`, { headers:{'X-Admin-Token':token} });
-        const d = await res.json();
-        content.innerHTML = `<p>B2: ${d.b2.status}</p><p>Schemes: ${d.database.schemes}</p><p>Subjects: ${d.database.subjects}</p>`;
-      });
-      document.getElementById('closeHealthModalBtn').addEventListener('click', () => document.getElementById('healthModal').classList.remove('open'));
-
-      document.getElementById('saveEditBtn').addEventListener('click', async () => {
-        const id = document.getElementById('editSchemeId').value;
-        const price = document.getElementById('editPrice').value;
-        const weeks = document.getElementById('editWeeks').value;
-        const visible = document.getElementById('editVisible').checked;
-        const publishAt = document.getElementById('editPublishAt').value;
-        const unpublishAt = document.getElementById('editUnpublishAt').value;
-        const coverFile = document.getElementById('editCoverFile').files[0];
-        await fetch(`${API_BASE}/api/admin/schemes/${id}`, { method:'PATCH', headers:{'Content-Type':'application/json','X-Admin-Token':token}, body:JSON.stringify({price:Number(price), weeks:Number(weeks)||null, visible, publishAt: publishAt||null, unpublishAt: unpublishAt||null}) });
-        if (coverFile) { const fd = new FormData(); fd.append('cover', coverFile); await fetch(`${API_BASE}/api/admin/schemes/${id}/cover`, { method:'POST', headers:{'X-Admin-Token':token}, body:fd }); }
-        document.getElementById('editModal').classList.remove('open'); loadDashboardData(); showToast('Updated');
-      });
-      document.getElementById('cancelEditBtn').addEventListener('click', () => document.getElementById('editModal').classList.remove('open'));
-
-      document.getElementById('changePasswordBtn').addEventListener('click', () => document.getElementById('passwordModal').classList.add('open'));
-      document.getElementById('cancelPasswordBtn').addEventListener('click', () => document.getElementById('passwordModal').classList.remove('open'));
-      document.getElementById('savePasswordBtn').addEventListener('click', async () => {
-        const np = document.getElementById('newPassword').value, cp = document.getElementById('confirmPassword').value;
-        if (np !== cp) return document.getElementById('passwordError').textContent = 'Mismatch';
-        if (np.length < 6) return document.getElementById('passwordError').textContent = 'Too short';
-        const res = await fetch(`${API_BASE}/api/admin/change-password`, { method:'POST', headers:{'Content-Type':'application/json','X-Admin-Token':token}, body:JSON.stringify({newPassword:np}) });
-        if (res.ok) { document.getElementById('passwordModal').classList.remove('open'); showToast('Changed'); }
-        else document.getElementById('passwordError').textContent = 'Failed';
-      });
-
-      document.getElementById('forgotPasswordBtn').addEventListener('click', () => document.getElementById('forgotModal').classList.add('open'));
-      document.getElementById('closeForgotModalBtn').addEventListener('click', () => document.getElementById('forgotModal').classList.remove('open'));
-      document.getElementById('sendResetCodeBtn').addEventListener('click', async () => {
-        const res = await fetch(`${API_BASE}/api/admin/forgot-password`, { method:'POST' });
-        const d = await res.json();
-        if (res.ok) { document.getElementById('step1').style.display='none'; document.getElementById('step2').style.display='block'; if(d.demoCode) alert('Code: '+d.demoCode); }
-        else document.getElementById('resetError').textContent = 'Failed';
-      });
-      document.getElementById('resetPasswordBtn').addEventListener('click', async () => {
-        const code = document.getElementById('resetCode').value, np = document.getElementById('resetNewPassword').value;
-        const res = await fetch(`${API_BASE}/api/admin/reset-password`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({code, newPassword:np}) });
-        if (res.ok) { document.getElementById('forgotModal').classList.remove('open'); showToast('Reset'); }
-        else document.getElementById('resetStep2Error').textContent = 'Invalid';
+      // Smart Bulk Upload
+      function detectFromFilename(filename) {
+        const name = filename.toLowerCase().replace(/\.[^/.]+$/, '');
+        let grade = 'Grade 1'; const gm = name.match(/(grade\s*|g\.?\s*)(\d+)/i) || name.match(/\b(\d)\b/); if(gm) grade = `Grade ${gm[2]||gm[1]}`;
+        let subject = subjects[0]?.name || 'Mathematics'; for(const [k,v] of Object.entries(subjectKeywords)) if(name.includes(k)) { subject = v; break; }
+        let term = '1'; const tm = name.match(/(term\s*|t\.?\s*)(\d)/i) || name.match(/\bt(\d)\b/i); if(tm) term = tm[2]||tm[1]; else if(name.includes('term 1')||name.includes('t1')) term='1'; else if(name.includes('term 2')||name.includes('t2')) term='2'; else if(name.includes('term 3')||name.includes('t3')) term='3';
+        let title = name.replace(/\.(pdf|doc|docx)$/i,'').replace(/(grade\s*\d+|g\d+)/gi,'').replace(/(term\s*\d+|t\d+)/gi,'').replace(/\s+/g,' ').trim(); if(!title) title = filename.replace(/\.[^/.]+$/,'');
+        return {grade, subject, term, title};
+      }
+      function renderFileRows() {
+        const tbody = document.getElementById('fileRows'), noMsg = document.getElementById('noFilesMessage');
+        if(!selectedFiles.length) { tbody.innerHTML=''; noMsg.style.display='block'; return; } noMsg.style.display='none';
+        tbody.innerHTML = selectedFiles.map((f,i)=>{ const d = detectFromFilename(f.name); const cover = selectedCovers[i];
+          return `<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:8px;" title="${f.name}">${f.name.length>25?f.name.substr(0,22)+'...':f.name}</td><td style="padding:4px;"><input type="text" value="${d.grade}" data-index="${i}" data-field="grade" style="padding:6px; font-size:0.8rem;"></td><td style="padding:4px;"><select data-index="${i}" data-field="subject" style="padding:6px; font-size:0.8rem;">${subjects.map(s=>`<option value="${s.name}" ${s.name===d.subject?'selected':''}>${s.name}</option>`).join('')}</select></td><td style="padding:4px;"><select data-index="${i}" data-field="term" style="padding:6px; font-size:0.8rem;"><option value="1" ${d.term==='1'?'selected':''}>Term 1</option><option value="2" ${d.term==='2'?'selected':''}>Term 2</option><option value="3" ${d.term==='3'?'selected':''}>Term 3</option></select></td><td style="padding:4px;"><input type="text" value="${d.title}" data-index="${i}" data-field="title" style="padding:6px; font-size:0.8rem;"></td><td style="padding:4px; text-align:center;">${cover?'<i class="fas fa-check-circle" style="color:#059669;"></i>':'<i class="fas fa-times-circle" style="color:#ef4444;"></i>'}</td></tr>`;
+        }).join('');
+        tbody.querySelectorAll('input, select').forEach(el=>{ el.addEventListener('change', function(){ const idx=this.dataset.index, field=this.dataset.field; if(!selectedFiles[idx].meta) selectedFiles[idx].meta={}; selectedFiles[idx].meta[field]=this.value; }); if(el.tagName==='INPUT') el.addEventListener('input', function(){ const idx=this.dataset.index, field=this.dataset.field; if(!selectedFiles[idx].meta) selectedFiles[idx].meta={}; selectedFiles[idx].meta[field]=this.value; }); });
+      }
+      document.getElementById('bulkDocuments').addEventListener('change', function(e){ selectedFiles = Array.from(e.target.files); selectedFiles.forEach(f=>{ const d=detectFromFilename(f.name); f.meta={grade:d.grade,subject:d.subject,term:d.term,title:d.title,price:document.getElementById('bulkPrice').value,weeks:document.getElementById('bulkWeeks').value,pages:document.getElementById('bulkPages').value,visible:document.getElementById('bulkVisible').checked}; }); renderFileRows(); });
+      document.getElementById('bulkCovers').addEventListener('change', function(e){ selectedCovers = Array.from(e.target.files); renderFileRows(); });
+      ['bulkPrice','bulkWeeks','bulkPages','bulkVisible'].forEach(id=>{ document.getElementById(id).addEventListener('change', function(){ selectedFiles.forEach(f=>{ if(!f.meta) f.meta={}; f.meta.price=document.getElementById('bulkPrice').value; f.meta.weeks=document.getElementById('bulkWeeks').value; f.meta.pages=document.getElementById('bulkPages').value; f.meta.visible=document.getElementById('bulkVisible').checked; }); }); });
+      document.getElementById('bulkUploadForm').addEventListener('submit', async (e)=>{
+        e.preventDefault(); if(!selectedFiles.length) return showToast('Select documents', true);
+        const fd = new FormData(); selectedFiles.forEach(f=>fd.append('documents',f)); selectedCovers.forEach(c=>fd.append('covers',c));
+        const meta = selectedFiles.map(f=>f.meta||{grade:'Grade 1',subject:subjects[0]?.name||'Mathematics',term:'1',title:f.name.replace(/\.[^/.]+$/,''),price:document.getElementById('bulkPrice').value,weeks:document.getElementById('bulkWeeks').value,pages:document.getElementById('bulkPages').value,visible:document.getElementById('bulkVisible').checked});
+        fd.append('filesMeta', JSON.stringify(meta));
+        const prog = document.getElementById('bulkProgressContainer'), bar = document.getElementById('bulkUploadProgress'), perc = document.getElementById('bulkUploadPercent'), btn = document.getElementById('bulkUploadSubmitBtn');
+        prog.style.display='block'; bar.value=0; perc.textContent='0%'; btn.disabled=true;
+        const xhr = new XMLHttpRequest(); xhr.open('POST', `${API_BASE}/api/admin/schemes/bulk-smart`); xhr.setRequestHeader('X-Admin-Token', token);
+        xhr.upload.onprogress = (e)=>{ if(e.lengthComputable){ const p=Math.round((e.loaded/e.total)*100); bar.value=p; perc.textContent=p+'%'; } };
+        xhr.onload = ()=>{ prog.style.display='none'; btn.disabled=false; if(xhr.status===201){ const r=JSON.parse(xhr.responseText); showToast(`Uploaded ${r.created} schemes`); selectedFiles=[]; selectedCovers=[]; document.getElementById('bulkDocuments').value=''; document.getElementById('bulkCovers').value=''; renderFileRows(); loadDashboardData(); } else { let err='Upload failed'; try{ err=JSON.parse(xhr.responseText).error||err; }catch(e){} showToast('Error: '+err, true); } };
+        xhr.onerror = ()=>{ prog.style.display='none'; btn.disabled=false; showToast('Network error', true); };
+        xhr.send(fd);
       });
 
-      // Single Upload with Progress
-      document.getElementById('uploadForm').addEventListener('submit', (e) => {
+      // Single Upload
+      document.getElementById('uploadForm').addEventListener('submit', async (e)=>{
         e.preventDefault();
-        const formData = new FormData(document.getElementById('uploadForm'));
-        formData.set('visible', document.getElementById('schemeVisibility').checked);
-        const progressContainer = document.getElementById('singleProgressContainer');
-        const progressBar = document.getElementById('uploadProgress');
-        const percentSpan = document.getElementById('uploadPercent');
-        const submitBtn = document.getElementById('uploadSubmitBtn');
-        progressContainer.style.display = 'block';
-        progressBar.value = 0;
-        percentSpan.textContent = '0%';
-        submitBtn.disabled = true;
-        const xhr = new XMLHttpRequest();
-        xhr.open('POST', `${API_BASE}/api/admin/schemes`);
-        xhr.setRequestHeader('X-Admin-Token', token);
-        xhr.upload.onprogress = (e) => {
-          if (e.lengthComputable) {
-            const percent = Math.round((e.loaded / e.total) * 100);
-            progressBar.value = percent;
-            percentSpan.textContent = percent + '%';
-          }
-        };
-        xhr.onload = () => {
-          progressContainer.style.display = 'none';
-          submitBtn.disabled = false;
-          if (xhr.status === 201) { document.getElementById('uploadForm').reset(); loadDashboardData(); showToast('Uploaded'); }
-          else showToast('Failed', true);
-        };
-        xhr.onerror = () => { progressContainer.style.display = 'none'; submitBtn.disabled = false; showToast('Network error', true); };
-        xhr.send(formData);
+        const fd = new FormData(e.target);
+        const prog = document.getElementById('singleProgressContainer'), bar = document.getElementById('uploadProgress'), perc = document.getElementById('uploadPercent'), btn = document.getElementById('uploadSubmitBtn');
+        prog.style.display='block'; bar.value=0; perc.textContent='0%'; btn.disabled=true;
+        const xhr = new XMLHttpRequest(); xhr.open('POST', `${API_BASE}/api/admin/schemes`); xhr.setRequestHeader('X-Admin-Token', token);
+        xhr.upload.onprogress = (e)=>{ if(e.lengthComputable){ const p=Math.round((e.loaded/e.total)*100); bar.value=p; perc.textContent=p+'%'; } };
+        xhr.onload = ()=>{ prog.style.display='none'; btn.disabled=false; if(xhr.status===201){ showToast('Scheme uploaded'); e.target.reset(); loadDashboardData(); } else { let err='Upload failed'; try{ err=JSON.parse(xhr.responseText).error||err; }catch(e){} showToast('Error: '+err, true); } };
+        xhr.onerror = ()=>{ prog.style.display='none'; btn.disabled=false; showToast('Network error', true); };
+        xhr.send(fd);
       });
 
-      // Bulk Upload with Progress
-      document.getElementById('bulkUploadForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const formData = new FormData(document.getElementById('bulkUploadForm'));
-        formData.set('visible', document.getElementById('bulkVisible').checked);
-        const progressContainer = document.getElementById('bulkProgressContainer');
-        const progressBar = document.getElementById('bulkUploadProgress');
-        const percentSpan = document.getElementById('bulkUploadPercent');
-        const submitBtn = document.getElementById('bulkUploadSubmitBtn');
-        progressContainer.style.display = 'block';
-        progressBar.value = 0;
-        percentSpan.textContent = '0%';
-        submitBtn.disabled = true;
-        const xhr = new XMLHttpRequest();
-        xhr.open('POST', `${API_BASE}/api/admin/schemes/bulk`);
-        xhr.setRequestHeader('X-Admin-Token', token);
-        xhr.upload.onprogress = (e) => {
-          if (e.lengthComputable) {
-            const percent = Math.round((e.loaded / e.total) * 100);
-            progressBar.value = percent;
-            percentSpan.textContent = percent + '%';
-          }
-        };
-        xhr.onload = () => {
-          progressContainer.style.display = 'none';
-          submitBtn.disabled = false;
-          if (xhr.status === 201) { document.getElementById('bulkUploadForm').reset(); loadDashboardData(); showToast('Bulk upload complete'); }
-          else showToast('Failed', true);
-        };
-        xhr.onerror = () => { progressContainer.style.display = 'none'; submitBtn.disabled = false; showToast('Network error', true); };
-        xhr.send(formData);
-      });
-
-      function escapeHtml(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
-
+      // Initial checks
       checkBackend();
-      if (token) { fetch(`${API_BASE}/api/admin/verify`, { headers:{'X-Admin-Token':token} }).then(r => r.ok ? (showDashboard(), loadDashboardData()) : logout()).catch(logout); }
+      if(token) { fetch(`${API_BASE}/api/admin/verify`,{headers:{'X-Admin-Token':token}}).then(r=>r.ok?(showDashboard(),loadDashboardData()):logout()).catch(logout); }
     })();
   </script>
 </body>
-  </html>
+</html>
